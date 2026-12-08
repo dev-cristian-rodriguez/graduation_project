@@ -1,42 +1,43 @@
-# Pendientes del documento del proyecto de grado
+# Thesis document — pending items
 
-Lista de lo que el estudiante debe completar o verificar antes de entregar. Buscar en los capítulos
-las marcas `[PENDIENTE` y `[VERIFICAR` (por ejemplo: `grep -rn "PENDIENTE\|VERIFICAR" docs/thesis/*.md`).
+What the student still has to fill in or verify before submitting. Search the chapters for the
+`[PENDIENTE` and `[VERIFICAR` markers (e.g. `grep -rn "PENDIENTE\|VERIFICAR" docs/thesis/*.md`).
+The thesis itself is written in Spanish; this checklist and the code are in English.
 
-## Datos personales e institucionales
-- [ ] Portada: nombre, código, escuela, director(a) y su título, ciudad, mes y año.
-- [ ] Nota de aceptación, dedicatoria y agradecimientos (opcionales).
-- [ ] Marco institucional: misión, visión y datos del programa desde fuentes oficiales de la ETO.
-- [ ] Línea de investigación a la que se adscribe el proyecto.
-- [ ] Referencia completa del Reglamento de opciones de grado (año, número de acuerdo, órgano).
-- [ ] Confirmar el salto de numeración del artículo 16 al 22 en el reglamento vigente.
-- [ ] Ajustar el documento al formato institucional (RPSI-36-02 u otro que indique el Comité): márgenes, fuente, interlineado, normas APA/ICONTEC.
+## Personal and institutional data
+- [ ] Cover page: name, student ID, school, advisor and their degree, city, month and year.
+- [ ] Acceptance note, dedication and acknowledgements (optional).
+- [ ] Institutional framework: mission, vision and program data from official ETO sources.
+- [ ] Research line the project belongs to.
+- [ ] Full reference of the degree-options regulation (year, agreement number, issuing body).
+- [ ] Confirm the numbering gap from article 16 to 22 in the regulation currently in force.
+- [ ] Adapt the document to the institutional format (RPSI-36-02 or whatever the Committee requires): margins, font, line spacing, APA/ICONTEC rules.
 
-## Marco referencial
-- [ ] Agregar de 2 a 4 antecedentes concretos de asistentes RAG o chatbots universitarios (preferible Colombia/Latinoamérica), verificados.
-- [ ] Consultar si existen proyectos de grado previos relacionados en la ETO.
-- [ ] Verificar páginas de Gao, Yen et al. (2023) y fecha de consulta de la documentación de Anthropic.
-- [ ] Revisar las condiciones de uso y retención de datos vigentes del proveedor del modelo.
+## Literature review
+- [ ] Add 2 to 4 verified prior works on RAG assistants or university chatbots (preferably from Colombia/Latin America).
+- [ ] Check whether there are related previous degree projects at the ETO.
+- [ ] Verify the page range of Gao, Yen et al. (2023) and the access date of the Anthropic documentation.
+- [ ] Review the model provider's current terms of use and data-retention policy.
 
-## Metodología
-- [ ] Número aproximado de estudiantes de la población.
-- [ ] Decidir con el director si se hace la encuesta de usabilidad (requiere consentimiento informado).
-- [ ] Decidir si se exige prueba de significancia (p. ej., McNemar).
+## Methodology
+- [ ] Approximate number of students in the target population.
+- [ ] Decide with the advisor whether to run the usability survey (requires informed consent).
+- [ ] Decide whether a significance test is required (e.g. McNemar).
 
-## Desarrollo y resultados (requieren ejecutar el código)
-- [ ] Quién revisó el conjunto de 52 preguntas y cuándo (conteos ya incluidos).
-- [ ] Valor final de `bm25_threshold` (barrido de `metrics.json`); validar `dense_threshold = 0.86` con un conjunto de preguntas separado (riesgo de sobreajuste).
-- [ ] Sección 6.4.2: fragmentos de código clave y capturas de pantalla.
-- [ ] Resultado de las 29 pruebas automatizadas (`pytest`) y cobertura.
-- [ ] Tablas 6.8 a 6.12 con los valores de `rag evaluate` sobre C1–C4 (carpeta de resultados, commit, modelo, repeticiones) y revisión manual de las ambiguas AMB01–AMB07.
-- [ ] Análisis de resultados (6.6.3), ajustes realizados (6.6.5) y lecciones aprendidas (6.7.4).
-- [ ] Si se amplía el corpus, listar los documentos agregados (6.1.1).
+## Development and results (require running the code)
+- [ ] Who reviewed the 52-question set and when (counts are already included).
+- [ ] Final `bm25_threshold` value (sweep in `metrics.json`); validate `dense_threshold = 0.86` on a separate question set (overfitting risk).
+- [ ] Section 6.4.2: key code excerpts and screenshots.
+- [ ] Result of the 30 automated tests (`pytest`) and coverage.
+- [ ] Tables 6.8 to 6.12 with the `rag evaluate` values for C1–C4 (results folder, commit, model, repetitions) and a manual review of the ambiguous questions AMB01–AMB07.
+- [ ] Results analysis (6.6.3), adjustments made (6.6.5) and lessons learned (6.7.4).
+- [ ] If the corpus is extended, list the added documents (6.1.1).
 
-## Cierre
-- [ ] Resumen y abstract: agregar la frase con los resultados principales.
-- [ ] Conclusiones 2, 3 y 5: reescribir con los datos (hoy son hipótesis).
-- [ ] Cronograma: ajustar fechas al calendario de investigación del Comité.
-- [ ] Presupuesto: verificar TRM, tarifa vigente de la API y tarifas institucionales.
-- [ ] Anexos D (confirmar prompt final), E (regenerar si cambian las configs), F y G.
-- [ ] Regenerar el documento: `.venv/bin/python -I tools/build_thesis.py` y actualizar la tabla de contenido en Word (clic derecho → Actualizar campos) si se inserta un índice automático.
-- [ ] Confirmar contra el código traducido: nombre del extra opcional (`dense`), del índice de la tabla `queries` y los campos del juez (`faithful`, veredicto `correct|partial|incorrect`); copiar de nuevo los ejemplos del Anexo C desde `data/evaluation/questions.jsonl`.
+## Wrap-up
+- [ ] Abstract (Spanish and English): add the sentence with the main results.
+- [ ] Conclusions 2, 3 and 5: rewrite with the data (they are hypotheses for now).
+- [ ] Schedule: align the dates with the Committee's research calendar.
+- [ ] Budget: verify the exchange rate, the current API pricing and the institutional rates.
+- [ ] Appendices D (confirm the final prompt), E (regenerate if the configs change), F and G.
+- [ ] Web UI labels are in English: decide whether to translate them for students (section 6.4).
+- [ ] Rebuild the document with `.venv/bin/python -I tools/build_thesis.py`, then update the table of contents in Word (right click → Update field) if an automatic index is inserted.

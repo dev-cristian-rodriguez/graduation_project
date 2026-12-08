@@ -200,7 +200,7 @@ proyecto-grado-asistente-rag/
 │   ├── api.py                    # API FastAPI
 │   ├── web/index.html            # Interfaz web mínima
 │   └── cli.py                    # Comando `rag`
-└── tests/                        # 29 pruebas automatizadas (pytest)
+└── tests/                        # 30 pruebas automatizadas (pytest)
 ```
 
 ### 6.3.3 Modelo de datos
@@ -353,7 +353,7 @@ Todo el código fuente, los identificadores, los comentarios, la CLI y las confi
 
 ### 6.5.1 Estrategia
 
-Las pruebas automatizadas se ejecutan con `pytest` y no requieren conexión a Internet ni credenciales: el flujo se prueba con generadores simulados y con el generador extractivo, sobre fragmentos de prueba y sobre un corpus temporal en disco. El conjunto consta de **29 pruebas** distribuidas en cinco archivos.
+Las pruebas automatizadas se ejecutan con `pytest` y no requieren conexión a Internet ni credenciales: el flujo se prueba con generadores simulados y con el generador extractivo, sobre fragmentos de prueba y sobre un corpus temporal en disco. El conjunto consta de **30 pruebas** distribuidas en cinco archivos.
 
 *Tabla 6.7. Plan de pruebas*
 
@@ -361,7 +361,7 @@ Las pruebas automatizadas se ejecutan con `pytest` y no requieren conexión a In
 |---|---|---|
 | `test_chunking.py` | Unitaria | Las ventanas cubren todo el texto con solapamiento; los fragmentos conservan su origen; se detectan artículo y parágrafo; el artículo se hereda entre páginas; un artículo nuevo reinicia el parágrafo; la referencia legible es correcta; la tabla de contenido no fija el capítulo. |
 | `test_retrieval.py` | Unitaria | La normalización elimina tildes, plurales y palabras vacías; BM25 encuentra el fragmento correcto; una consulta sin coincidencias no supera el umbral; RRF premia lo que aparece en ambas listas; en modo `any`, el híbrido declara evidencia si algún componente supera su umbral; en modo `all`, exige que la supere cada componente. |
-| `test_guards_and_pipeline.py` | Unitaria e integración | Se reconocen citas en formatos variados; se separan las citas inexistentes; una respuesta con citas válidas se entrega; la guarda 1 no llama al generador; la guarda 2 respeta la abstención del generador; la guarda 3 descarta respuestas sin citas válidas; el flujo completo funciona sobre un corpus en disco; el generador extractivo cita y se abstiene sin coincidencias. |
+| `test_guards_and_pipeline.py` | Unitaria e integración | Se reconocen citas en formatos variados; se separan las citas inexistentes; una respuesta con citas válidas se entrega; la guarda 1 no llama al generador; la guarda 2 respeta la abstención del generador; la guarda 3 descarta respuestas sin citas válidas; el mensaje de abstención sale en inglés cuando `language = "en"`; el flujo completo funciona sobre un corpus en disco; el generador extractivo cita y se abstiene sin coincidencias. |
 | `test_metrics.py` | Unitaria | Acierto@k, Recall@k y MRR; el resumen de métricas por configuración; el barrido de umbral. |
 | `test_api_and_config.py` | Integración | `GET /health` y `GET /documents`; `POST /ask` y su validación de entrada; las configuraciones del repositorio son válidas; una configuración inválida produce un error descriptivo. |
 
