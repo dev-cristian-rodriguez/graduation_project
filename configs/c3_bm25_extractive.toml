@@ -1,0 +1,19 @@
+name = "C3-bm25-extractive"
+description = "Baseline without an LLM: BM25 (800 characters) and an extractive answer built from the most relevant sentences"
+
+[chunking]
+chunk_size = 800
+chunk_overlap = 150
+
+[retrieval]
+retriever = "bm25"
+top_k = 5
+bm25_threshold = 4.0
+
+[generation]
+generator = "extractive"
+
+[paths]
+corpus_dir = "data/corpus"
+index_dir = "data/indexes"
+query_log = "data/query_log.sqlite3"

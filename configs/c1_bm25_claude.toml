@@ -1,0 +1,22 @@
+name = "C1-bm25-claude"
+description = "Lexical BM25 retrieval, 800-character chunks, answer generated with Claude"
+
+[chunking]
+chunk_size = 800
+chunk_overlap = 150
+
+[retrieval]
+retriever = "bm25"
+top_k = 5
+bm25_threshold = 4.0   # calibrate with the sweep written by `rag evaluate` (metrics.json)
+
+[generation]
+generator = "claude"
+llm_model = "claude-opus-5-5"
+effort = "low"
+max_tokens = 2048
+
+[paths]
+corpus_dir = "data/corpus"
+index_dir = "data/indexes"
+query_log = "data/query_log.sqlite3"

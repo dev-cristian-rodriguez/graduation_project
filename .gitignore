@@ -1,0 +1,16 @@
+.venv/
+__pycache__/
+*.egg-info/
+.pytest_cache/
+.env
+# Institutional documents are not versioned (property of the institution, Art. 26)
+data/corpus/*
+!data/corpus/.gitkeep
+# Generated indexes, query log and evaluation runs
+data/indexes/
+data/query_log.sqlite3
+results/*
+!results/.gitkeep
+# Thesis build: only the Word document is versioned
+docs/thesis/output/*
+!docs/thesis/output/proyecto-de-grado.docx
